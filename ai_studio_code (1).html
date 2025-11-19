@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventura Marketing | Make Your Own Luck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-panel: #121212;
+            --gold-light: #f3e5ab;
+            --gold-mid: #d4af37;
+            --gold-dark: #aa6c39;
+            --text-main: #e0e0e0;
+            --text-muted: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* GRUNGE TEXTURE OVERLAY */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        /* TYPOGRAPHY & UTILS */
+        h1, h2, h3 {
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .gold-text {
+            background: linear-gradient(to bottom, var(--gold-light), var(--gold-mid), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0px 2px 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        header {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* CUSTOM CSS 4-LEAF CLOVER LOGO */
+        .clover-logo {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 2px;
+            transform: rotate(45deg);
+        }
+
+        .leaf {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-mid));
+            border-radius: 50% 50% 50% 0; /* Heart shape ish */
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .leaf:nth-child(1) { transform: rotate(0deg); border-radius: 50% 50% 0 50%; }
+        .leaf:nth-child(2) { transform: rotate(0deg); border-radius: 50% 50% 50% 0; }
+        .leaf:nth-child(3) { transform: rotate(0deg); border-radius: 50% 0 50% 50%; }
+        .leaf:nth-child(4) { transform: rotate(0deg); border-radius: 0 50% 50% 50%; }
+
+        .brand-name {
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--gold-mid);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 70%);
+        }
+
+        .hero-content h1 {
+            font-size: 6rem;
+            line-height: 0.9;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn-grunge {
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--gold-mid);
+            color: var(--gold-mid);
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: 0.3s;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-grunge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--gold-mid);
+            z-index: -1;
+            transition: 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .btn-grunge:hover::before {
+            width: 100%;
+        }
+
+        .btn-grunge:hover {
+            color: #000;
+        }
+
+        /* SCRATCH/TORN EFFECT DIVIDER */
+        .divider {
+            height: 50px;
+            background-color: var(--gold-mid);
+            clip-path: polygon(0 0, 100% 20%, 100% 100%, 0 80%);
+            opacity: 0.1;
+            margin: 2rem 0;
+        }
+
+        /* SERVICES */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            border-left: 5px solid var(--gold-mid);
+            padding-left: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-panel);
+            padding: 2rem;
+            border: 1px solid #222;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--gold-mid);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            color: var(--gold-mid);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        .clover-icon-small {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            opacity: 0.1;
+            font-size: 3rem;
+            color: var(--gold-mid);
+        }
+
+        /* PORTFOLIO */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1rem;
+        }
+
+        .portfolio-item {
+            height: 400px;
+            background-color: #222;
+            position: relative;
+            overflow: hidden;
+            group: hover;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%);
+            transition: 0.5s;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, #000, transparent);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            filter: grayscale(0%) sepia(50%) hue-rotate(5deg);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* CONTACT */
+        .contact-section {
+            background: radial-gradient(circle at center, #151515 0%, #0a0a0a 100%);
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            padding: 15px;
+            margin-bottom: 20px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--gold-mid);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 4rem 0;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .footer-logo {
+            margin-bottom: 1rem;
+            filter: grayscale(100%);
+            opacity: 0.5;
+        }
+        
+        .socials a {
+            color: var(--gold-mid);
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+            nav {
+                display: none; /* Simple hide for demo */
+            }
+            .logo-container {
+                justify-content: center;
+                width: 100%;
+            }
+            header {
+                justify-content: center;
+            }
+        }
+
+        /* ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="clover-logo">
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                </div>
+                <span class="brand-name">VENTURA</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">Manifesto</a></li>
+                    <li><a href="#services">Arsenal</a></li>
+                    <li><a href="#work">Trophies</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content container">
+            <h1 class="gold-text">LUCK IS<br>ENGINEERED.</h1>
+            <p>We don't wait for the stars to align. We drag them into place. Raw strategy for brands that aren't afraid of the dark.</p>
+            <button class="btn-grunge">Start The Chaos</button>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="about" class="section container fade-in">
+        <h2 class="section-title gold-text">THE PHILOSOPHY</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+            <div>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">
+                    "Ventura" implies fortune. But in our world, fortune favors the bold, the loud, and the relentlessly creative. 
+                </p>
+                <p style="color: #888;">
+                    We strip away the corporate polish to find the gritty truth of your brand. We combine guerilla tactics with golden-standard data analytics. We are the anomaly in the algorithm.
+                </p>
+            </div>
+            <div style="border: 1px solid var(--gold-mid); padding: 20px; transform: rotate(2deg);">
+                <h3 style="font-size: 4rem; line-height: 1; text-align: right; color: #222; -webkit-text-stroke: 1px var(--gold-mid);">
+                    NO<br>RISK<br>NO<br>STORY
+                </h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section container fade-in">
+        <h2 class="section-title gold-text">THE ARSENAL</h2>
+        <div class="services-grid">
+            <div class="card">
+                <div class="clover-icon-small">♣</div>
+                <h3>GUERILLA MARKETING</h3>
+                <p>Unconventional strategies executed in public spaces. We make sure they can't ignore you.</p>
+            </div>
+            <div class="card">
+                <div class="clover-icon-small">♣</div>
+                <h3>DIGITAL ALCHEMY</h3>
+                <p>Turning cold leads into gold. SEO, PPC, and social algorithms bent to our will.</p>
+            </div>
+            <div class="card">
+                <div class="clover-icon-small">♣</div>
+                <h3>VISUAL DISRUPTION</h3>
+                <p>Brand identity that shocks the system. Grunge, brutalism, and high-contrast design.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="section container fade-in">
+        <h2 class="section-title gold-text">TROPHIES</h2>
+        <div class="portfolio-grid">
+            <!-- Placeholder 1 -->
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="portfolio-img" alt="Fashion Shoot">
+                <div class="portfolio-overlay">
+                    <h3 class="gold-text">MIDNIGHT RUNNER</h3>
+                    <p>Brand Identity</p>
+                </div>
+            </div>
+            <!-- Placeholder 2 -->
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="portfolio-img" alt="Event">
+                <div class="portfolio-overlay">
+                    <h3 class="gold-text">CONCRETE JUNGLE</h3>
+                    <p>Social Campaign</p>
+                </div>
+            </div>
+            <!-- Placeholder 3 -->
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="portfolio-img" alt="Product">
+                <div class="portfolio-overlay">
+                    <h3 class="gold-text">GOLD STANDARD</h3>
+                    <p>Web Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section contact-section fade-in">
+        <div class="container">
+            <h2 class="section-title gold-text" style="text-align: center; border: none;">ROLL THE DICE</h2>
+            <p style="margin-bottom: 2rem; color: #888;">Tell us your problem. We'll engineer the luck.</p>
+            <form class="contact-form">
+                <input type="text" placeholder="NAME">
+                <input type="email" placeholder="EMAIL">
+                <textarea rows="5" placeholder="YOUR MISSION"></textarea>
+                <button class="btn-grunge" style="width: 100%;">SEND TRANSMISSION</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="logo-container" style="justify-content: center; margin-bottom: 20px; opacity: 0.5;">
+                <div class="clover-logo">
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                    <div class="leaf"></div>
+                </div>
+            </div>
+            <p style="color: #555; font-size: 0.8rem;">&copy; 2025 VENTURA MARKETING. LUCK FAVORS THE BOLD.</p>
+            <div class="socials" style="margin-top: 1rem;">
+                <a href="#">IG</a>
+                <a href="#">LN</a>
+                <a href="#">TW</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple intersection observer for fade-in animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
